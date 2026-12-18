@@ -1,19 +1,11 @@
 name: Build with vcpkg
 
 on:
+  workflow_dispatch:
   push:
     branches:
-      - master
-      - v*
+      - '1.4'
 
-    paths:
-      - .github/workflows/build-vcpkg.yml
-      - cmake/**
-      - src/**
-      - CMakeLists.txt
-      - vcpkg.json
-
-  pull_request:
     paths:
       - .github/workflows/build-vcpkg.yml
       - cmake/**
@@ -27,25 +19,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
-      max-parallel: 8
       matrix:
-        name: [ubuntu, macos, windows]
-        buildtype: [Debug, Release]
-        luajit: [on, off]
         include:
-          - name: ubuntu
-            os: ubuntu-24.04
-            triplet: x64-linux
-          - name: macos
-            os: macos-latest
-            triplet: arm64-osx
           - name: windows
             os: windows-2022
             triplet: x64-windows
-        exclude:
-          # LuaJIT is pulled from vcpkg on Windows and is always enabled there.
-          - name: windows
-            luajit: off
+            buildtype: Release
+            luajit: on
 
     env:
       VCPKG_DEFAULT_TRIPLET: ${{ matrix.triplet }}
@@ -56,17 +36,6 @@ jobs:
       - name: Get latest CMake
         # Using 'latest' branch, the latest CMake is installed.
         uses: lukka/get-cmake@latest
-
-      - name: Ubuntu - install luajit, remove libmysqlclient-dev
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libluajit-5.1-dev
-          sudo apt-get remove -y libmysqlclient-dev
-        if: matrix.name == 'ubuntu'
-
-      - name: macOS - install luajit pkgconfig
-        run: brew install luajit pkgconfig
-        if: matrix.name == 'macos'
 
       - name: Windows - remove C:/mysql*
         run: rm -r -fo C:/mysql*
