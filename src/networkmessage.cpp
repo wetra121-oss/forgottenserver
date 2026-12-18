@@ -97,7 +97,7 @@ void NetworkMessage::addItem(uint16_t id, uint8_t count)
 		addByte(0xFE); // random phase (0xFF for async)
 	}
 
-	// SHINOBI LEGACY: klient oczekuje 3 dodatkowych bajtow przy kazdym przedmiocie
+	// SHINOBI LEGACY: klient oczekuje 3 dodatkowych bajtow przy kazdym przedmiocie (v2)
 	addByte(0x00);
 	addByte(0x00);
 	addByte(0x00);
