@@ -96,6 +96,11 @@ void NetworkMessage::addItem(uint16_t id, uint8_t count)
 	if (it.isAnimation) {
 		addByte(0xFE); // random phase (0xFF for async)
 	}
+
+	// SHINOBI LEGACY: klient oczekuje 3 dodatkowych bajtow przy kazdym przedmiocie
+	addByte(0x00);
+	addByte(0x00);
+	addByte(0x00);
 }
 
 void NetworkMessage::addItem(const Item* item)
@@ -114,6 +119,11 @@ void NetworkMessage::addItem(const Item* item)
 	if (it.isAnimation) {
 		addByte(0xFE); // random phase (0xFF for async)
 	}
+
+	// SHINOBI LEGACY: klient oczekuje 3 dodatkowych bajtow przy kazdym przedmiocie
+	addByte(0x00);
+	addByte(0x00);
+	addByte(0x00);
 }
 
 void NetworkMessage::addItemId(uint16_t itemId)
