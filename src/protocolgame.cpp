@@ -3002,6 +3002,10 @@ void ProtocolGame::AddCreature(NetworkMessage& msg, const Creature* creature, bo
 	}
 
 	msg.addByte(player->canWalkthroughEx(creature) ? 0x00 : 0x01);
+	
+	// SHINOBI LEGACY: klient oczekuje 2 dodatkowych bajtow przy kazdym stworzeniu
+	msg.addByte(0x00);
+	msg.addByte(0x00);
 }
 
 void ProtocolGame::AddPlayerStats(NetworkMessage& msg)
